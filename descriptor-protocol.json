@@ -1,0 +1,7 @@
+{
+  "version": "descriptor-v1",
+  "representation": "Sixteen equal 16x16 patches of each existing 64x64 normalized image, concatenated patch means and population standard deviations, row-major order.",
+  "fit": "Training slices only. Standardize each feature using the training distribution weighted inversely by each patient's slice count. Full-batch three-class softmax regression, zero initialization, L2 penalty 0.01 times half squared coefficient norm, unpenalized intercept, float64 CPU LBFGS with strong-Wolfe search and 100-iteration cap. No selection on tuning or test data.",
+  "prediction": "Mean three-class slice probabilities by patient, smallest class index on ties, exactly the original frozen split.",
+  "comparison": "Paired CNN minus descriptor balanced accuracy with the original class-stratified patient bootstrap, 2000 replicates, seed 22043, 95% percentile intervals. Include both methods' per-class recall and support. The old test score was public before this protocol; no threshold tuning or retraining follows."
+}
