@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "classes": [
+    "meningioma",
+    "glioma",
+    "pituitary tumor"
+  ],
+  "split_seed": 22041,
+  "train_seed": 22042,
+  "bootstrap_seed": 22043,
+  "bootstrap_replicates": 2000,
+  "min_per_class_for_ci": 5,
+  "holdout_fraction_each": 0.2,
+  "size": 64,
+  "batch_size": 32,
+  "learning_rate": 0.002,
+  "mri_epochs": 12,
+  "synthetic_epochs": 4,
+  "threads": 2,
+  "draws_per_patient": 4,
+  "normalization": "per-slice min-max then bilinear antialiased resize; no cohort fit",
+  "inclusion": "exclude missing-ID slices; exclude whole identified groups for invalid records, conflicting labels or images shared across IDs; collapse exact repeats within patient",
+  "aggregation": "mean softmax over unique slices; smallest class on ties",
+  "baseline": "training patient majority, smallest class on ties",
+  "selection": "highest tuning patient balanced accuracy; earliest tie",
+  "primary": "patient balanced accuracy",
+  "secondary": "patient macro F1, recall, support, confusion; stratified paired percentile bootstrap for balanced accuracy and difference when each test class has at least 5 patients",
+  "material_recall_gap": 0.2
+}
