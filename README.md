@@ -12,6 +12,21 @@ All six release files passed checksum verification. The audit retained 3,064 sli
 
 The offline demo uses 34 generated groups to exercise the same pipeline. See the [aggregate report](RESULTS.md) for both cohorts, confusion matrices, uncertainty, and verification evidence.
 
+## Fixed image-descriptor comparison
+
+A second baseline uses the mean and standard deviation of each of 16 patches per image. A three-class logistic regression was fit on the training patients, weighting each patient equally. It uses the same patient-level probability averaging and grouped test split as the CNN. The fitting and comparison rules were frozen before scoring this baseline. The original CNN result was already public. [Comparison protocol](descriptor-protocol.json)
+
+| Held-out measure | Descriptors | CNN |
+|---|---:|---:|
+| Patient balanced accuracy | 81.71% | 68.98% |
+| Meningioma recall | 13/16 | 10/16 |
+| Glioma recall | 13/18 | 11/18 |
+| Pituitary tumor recall | 11/12 | 10/12 |
+
+On these 46 patients, descriptors led the CNN by 12.73 percentage points. The paired 95% patient-bootstrap interval for that advantage was 3.94 to 24.07 points. A separate scikit-learn refit reproduced both confusion matrices and the interval endpoints. The comparison is specific to this retrospective dataset and split. [Aggregate results](descriptor-results.json)
+
+After running the retrospective experiment below, run `python descriptor_baseline.py data/mri --cohort mri`. After the synthetic demo, `python descriptor_baseline.py data/synthetic --cohort synthetic` exercises the comparison with generated inputs.
+
 ## Run the synthetic demo
 
 From this project directory in PowerShell, use the existing project interpreter:
